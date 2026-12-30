@@ -1,6 +1,6 @@
 # Notice
 
-The MIT license in this repository covers `skillgap/`, `tests/`, `examples/`, the documentation and `skills/cc-adapter/`. It does not cover the archives below.
+The MIT license in this repository covers `skillgap/`, `tests/`, `examples/`, the documentation, `skills/cc-adapter/` and `skills/skill-usage/`. It does not cover the archives below.
 
 | Archive in `skills/` | Origin |
 |---|---|

@@ -80,6 +80,6 @@ Si buscas un gestor que instale y traduzca skills para muchos más agentes, mira
 
 ## También aquí
 
-En [`skills/`](skills/) están las skills adaptadas a Claude chat que dieron origen al proyecto. [`cc-adapter`](skills/cc-adapter/SKILL.md) cubre lo que un programa no puede hacer: reescribir las instrucciones con criterio.
+En [`skills/`](skills/) están las skills adaptadas a Claude chat que dieron origen al proyecto. [`cc-adapter`](skills/cc-adapter/SKILL.md) cubre lo que un programa no puede hacer: reescribir las instrucciones con criterio. [`skill-usage`](skills/skill-usage/SKILL.md) muestra una tabla con cuántas veces se usó cada skill en una sesión (exacta en Claude Code, aproximada en los demás).
 
 La herramienta tiene licencia [MIT](LICENSE). Los archivos comprimidos de `skills/` conservan sus propios términos: consulta [NOTICE.md](NOTICE.md).
