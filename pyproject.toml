@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillgap"
+dynamic = ["version"]
+description = "See what an agent skill loses before you port it between Claude, Copilot, Codex, Gemini and Cursor"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["agent-skills", "claude", "copilot", "codex", "cursor", "gemini"]
+
+[project.scripts]
+skillgap = "skillgap.cli:main"
+
+[project.urls]
+Repository = "https://github.com/d28895066-hub/code-skills-adapted-for-claude-chat"
+
+[tool.setuptools.packages.find]
+include = ["skillgap*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "skillgap.__version__" }
