@@ -7,7 +7,7 @@ name = "skillgap"
 dynamic = ["version"]
 description = "See what an agent skill loses before you port it between Claude, Copilot, Codex, Gemini and Cursor"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["agent-skills", "claude", "copilot", "codex", "cursor", "gemini"]

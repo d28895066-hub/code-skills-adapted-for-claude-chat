@@ -38,7 +38,7 @@ NEEDS YOU (left as it was)
 
 ## Install
 
-Python 3.9 or later, no dependencies. It is not on PyPI yet.
+Python 3.11 or later, no dependencies. It is not on PyPI yet.
 
 ```bash
 pip install git+https://github.com/d28895066-hub/code-skills-adapted-for-claude-chat

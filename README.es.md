@@ -38,7 +38,7 @@ NEEDS YOU (left as it was)
 
 ## Instalar
 
-Necesita Python 3.9 o posterior, sin dependencias. Aún no está en PyPI.
+Necesita Python 3.11 o posterior, sin dependencias. Aún no está en PyPI.
 
 ```bash
 pip install git+https://github.com/d28895066-hub/code-skills-adapted-for-claude-chat
