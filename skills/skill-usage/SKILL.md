@@ -29,7 +29,8 @@ Para otros agentes, chats sin terminal o si el script falla. Cuenta las cargas q
 
 ## Qué cuenta como carga
 
-- **Claude Code:** cada vez que el agente, un subagente o el usuario (con `/nombre`) carga una skill. Los intentos rechazados o fallidos se indican aparte. Los comandos como `/model` no son skills. Esta misma skill también aparece en la tabla.
+- **Claude Code:** cada vez que el agente, un subagente o el usuario (con `/nombre`) carga una skill. Los intentos rechazados o fallidos se indican aparte. Una llamada interrumpida cuenta si Claude Code la recuperó después. Los comandos como `/model` y los agentes no son skills. Esta misma skill también aparece en la tabla.
+- **No aparecen:** las skills que un plugin activa solo al abrir la sesión, porque no se registran como carga. Si sabes que hay alguna activa, menciónala fuera de la tabla.
 - **Cursor:** cada lectura de un `SKILL.md`. Es aproximado, porque leer una skill no siempre significa aplicarla.
 
 El script solo lee archivos locales. No envía nada ni modifica la sesión.

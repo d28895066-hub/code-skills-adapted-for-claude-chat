@@ -39,7 +39,10 @@ class SkillUsageTest(unittest.TestCase):
             call("2", "a:uno"),
             call("3", "dos"),
             user("u3", "p0", [{"type": "tool_result", "tool_use_id": "3", "is_error": True}]),
-            user("u1", "p1", "<command-name>/model</command-name>"),
+            call("4", "cortada"),
+            user("u6", "p0", [{"type": "tool_result", "tool_use_id": "4", "is_error": True}]),
+            {"type": "attachment", "attachment": {"type": "invoked_skills", "skills": [{"name": "cortada"}]}},
+            user("u1", "p2", "<command-name>/model</command-name>"),  # mismo promptId que /a:uno
             user("u2", "p2", "<command-message>a:uno</command-message>\n<command-name>/a:uno</command-name>"),
             user("m2", "p2", [{"type": "text", "text": "Base directory for this skill: /x"}], isMeta=True),
             user("u5", "p5", "<command-name>/comando</command-name>"),
@@ -49,7 +52,8 @@ class SkillUsageTest(unittest.TestCase):
         ])
         write(self.dir / "s/subagents/agent-1.jsonl", [call("9", "tres")])
         usage, failed, is_cursor = skill_usage.count(path)
-        self.assertEqual(usage, {"a:uno": {"agente": 2, "usuario": 1}, "tres": {"subagente": 1}})
+        self.assertEqual(usage, {"a:uno": {"agente": 2, "usuario": 1}, "tres": {"subagente": 1},
+                                 "cortada": {"agente": 1}})
         self.assertEqual((failed, is_cursor), (1, False))
         table = skill_usage.render(path, usage, failed, is_cursor)
         self.assertIn("| 1 | `a:uno` | ████████████ | **3** | agente 2 · usuario 1 |", table)
