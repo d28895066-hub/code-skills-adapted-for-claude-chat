@@ -80,7 +80,7 @@ If you want a package manager that installs and translates skills for many more 
 
 ## Also in this repository
 
-[`skills/`](skills/) holds the skills this project grew out of: skills adapted for Claude chat, mostly in Spanish. [`skills/cc-adapter`](skills/cc-adapter/SKILL.md) covers the part a program cannot do, rewriting a skill's instructions with judgement. [`skills/skill-usage`](skills/skill-usage/SKILL.md) shows a table of how many times each skill was used in a session (exact in Claude Code, approximate elsewhere).
+[`skills/`](skills/) holds the skills this project grew out of: skills adapted for Claude chat, mostly in Spanish. [`skills/cc-adapter`](skills/cc-adapter/SKILL.md) covers the part a program cannot do, rewriting a skill's instructions with judgement. [`skills/skill-usage`](skills/skill-usage/SKILL.md) shows a table of how many times each skill was loaded in a session (exact in Claude Code, approximate elsewhere).
 
 ## License
 

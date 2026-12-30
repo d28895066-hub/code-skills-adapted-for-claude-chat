@@ -1,4 +1,4 @@
-"""Tabla Markdown con las skills usadas en una sesión de Claude Code o Cursor.
+"""Tabla Markdown con las skills cargadas en una sesión de Claude Code o Cursor.
 
 Uso: python skill_usage.py [sesion.jsonl]
 """
@@ -91,19 +91,20 @@ def count(path):
 def render(path, usage, failed, is_cursor):
     ranked = sorted(usage.items(), key=lambda item: (-sum(item[1].values()), item[0]))
     total = sum(sum(who.values()) for _, who in ranked)
-    out = ["### 📊 Skills usadas en la sesión", "",
+    out = ["### 📊 Skills cargadas en la sesión", "",
            f"**{'Cursor' if is_cursor else 'Claude Code'}** · sesión `{Path(path).stem[:8]}` · "
-           f"skills distintas: **{len(ranked)}** · usos: **{total}**", ""]
+           f"skills distintas: **{len(ranked)}** · cargas: **{total}**", ""]
     if ranked:
         top = sum(ranked[0][1].values())
-        out += ["| # | Skill | Uso | Veces | Quién la activó |", "|--:|:--|:--|--:|:--|"]
+        out += ["| # | Skill | Cargas | Veces | Quién la cargó |", "|--:|:--|:--|--:|:--|"]
         for place, (skill, who) in enumerate(ranked, 1):
             filled = max(1, round(sum(who.values()) / top * BAR))
             bar = "█" * filled + "░" * (BAR - filled)
             people = " · ".join(f"{name} {times}" for name, times in who.most_common())
             out.append(f"| {place} | `{skill.replace('|', '')}` | {bar} | **{sum(who.values())}** | {people} |")
     else:
-        out.append("No se ha usado ninguna skill en esta sesión.")
+        out.append("No se ha cargado ninguna skill en esta sesión.")
+    out += ["", "_Cuenta cuántas veces se cargó cada skill, no cuántas veces se aplicó._"]
     if failed:
         out += ["", f"_Intentos rechazados o fallidos, sin contar: {failed}._"]
     if is_cursor:

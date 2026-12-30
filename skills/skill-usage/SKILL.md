@@ -1,11 +1,13 @@
 ---
 name: skill-usage
-description: Lee la sesión del agente de código (Claude Code, Cursor u otro) y muestra una tabla con cuántas veces se usó cada skill y quién la activó. Úsala cuando el usuario pregunte qué skills se han usado, cuántas veces, o pida un resumen, conteo o estadísticas de skills de la sesión.
+description: Lee la sesión del agente de código (Claude Code, Cursor u otro) y muestra una tabla con cuántas veces se cargó cada skill y quién la cargó. Úsala cuando el usuario pregunte qué skills se han usado o cargado, cuántas veces, o pida un resumen, conteo o estadísticas de skills de la sesión.
 ---
 
-# Uso de skills en la sesión
+# Skills cargadas en la sesión
 
-Muestra una tabla con las skills usadas en la sesión, ordenadas de más a menos usada.
+Muestra una tabla con las skills cargadas en la sesión, de más a menos cargas.
+
+Mide **cargas, no usos**: una skill puede cargarse una vez y aplicarse en muchas tareas, o cargarse y no aplicarse. La sesión no registra cuántas veces se aplicó. Si el usuario pregunta por usos, muestra la tabla y acláralo; no presentes las cargas como usos.
 
 ## Pasos
 
@@ -23,9 +25,9 @@ Muestra una tabla con las skills usadas en la sesión, ordenadas de más a menos
 
 ## Sin script
 
-Para otros agentes, chats sin terminal o si el script falla. Cuenta los usos que veas en la conversación, preséntalos con las mismas columnas (Skill, Uso, Veces, Quién la activó) y avisa de que es un **conteo aproximado**, porque los mensajes antiguos pueden haberse resumido. No inventes usos: una skill que solo aparece en la lista de disponibles no se ha usado.
+Para otros agentes, chats sin terminal o si el script falla. Cuenta las cargas que veas en la conversación, preséntalos con las mismas columnas (Skill, Cargas, Veces, Quién la cargó) y avisa de que es un **conteo aproximado**, porque los mensajes antiguos pueden haberse resumido. No inventes cargas: una skill que solo aparece en la lista de disponibles no se ha cargado.
 
-## Qué cuenta como uso
+## Qué cuenta como carga
 
 - **Claude Code:** cada vez que el agente, un subagente o el usuario (con `/nombre`) carga una skill. Los intentos rechazados o fallidos se indican aparte. Los comandos como `/model` no son skills. Esta misma skill también aparece en la tabla.
 - **Cursor:** cada lectura de un `SKILL.md`. Es aproximado, porque leer una skill no siempre significa aplicarla.
