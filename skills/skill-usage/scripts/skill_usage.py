@@ -1,4 +1,4 @@
-"""Tabla Markdown con las skills usadas en una sesión de Claude Code o Cursor.
+"""Tabla Markdown con las skills cargadas en una sesión de Claude Code o Cursor.
 
 Uso: python skill_usage.py [sesion.jsonl]
 """
@@ -46,13 +46,17 @@ def count(path):
     """Devuelve ({skill: Counter(quién)}, intentos fallidos, es_cursor)."""
     path = Path(path)
     is_cursor = "agent-transcripts" in path.parts
-    calls, failed, typed, loaded = {}, set(), {}, set()
+    calls, failed, typed, restored = {}, set(), {}, set()
+    command = None
     reads = Counter()
     sources = [(path, "agente")]
     sources += [(f, "subagente") for f in sorted((path.with_suffix("") / "subagents").rglob("*.jsonl"))]
 
     for file, who in sources:
         for row in read_rows(file):
+            attachment = row.get("attachment")
+            if isinstance(attachment, dict) and attachment.get("type") == "invoked_skills":
+                restored.update(s.get("name") for s in attachment.get("skills") or [])
             for block in content_of(row):
                 kind, data = block.get("type"), block.get("input")
                 if kind == "tool_use" and isinstance(data, dict):
@@ -69,11 +73,13 @@ def count(path):
                     if row.get("isMeta"):
                         # Con sourceToolUseID la cargó el agente, no el comando del usuario.
                         if text.startswith("Base directory for this skill:") and not row.get("sourceToolUseID"):
-                            loaded.add(row.get("promptId"))
+                            if command:
+                                typed[command[0]] = command[1]
+                            command = None
                     elif text.startswith(("<command-message>", "<command-name>")):
                         name = re.search(r"<command-name>/?([^<]+)</command-name>", text)
-                        if name:
-                            typed[row.get("uuid")] = (name[1], row.get("promptId"))
+                        # /model y similares también son comandos; solo las skills cargan su carpeta.
+                        command = (row.get("uuid"), name[1]) if name else None
 
     usage = defaultdict(Counter)
     for skill, times in reads.items():
@@ -81,29 +87,34 @@ def count(path):
     for call_id, (skill, who) in calls.items():
         if call_id not in failed:
             usage[skill][who] += 1
-    # /model y similares también son comandos; solo las skills cargan su carpeta.
-    for skill, prompt in typed.values():
-        if prompt in loaded:
-            usage[skill]["usuario"] += 1
-    return dict(usage), len(calls.keys() & failed), is_cursor
+    for skill in typed.values():
+        usage[skill]["usuario"] += 1
+    rejected = [calls[call_id] for call_id in calls if call_id in failed]
+    for skill, who in list(rejected):
+        # Una llamada interrumpida puede quedar cargada: Claude Code la recupera al resumir la sesión.
+        if skill in restored and skill not in usage:
+            usage[skill][who] += 1
+            rejected.remove((skill, who))
+    return dict(usage), len(rejected), is_cursor
 
 
 def render(path, usage, failed, is_cursor):
     ranked = sorted(usage.items(), key=lambda item: (-sum(item[1].values()), item[0]))
     total = sum(sum(who.values()) for _, who in ranked)
-    out = ["### 📊 Skills usadas en la sesión", "",
+    out = ["### 📊 Skills cargadas en la sesión", "",
            f"**{'Cursor' if is_cursor else 'Claude Code'}** · sesión `{Path(path).stem[:8]}` · "
-           f"skills distintas: **{len(ranked)}** · usos: **{total}**", ""]
+           f"skills distintas: **{len(ranked)}** · cargas: **{total}**", ""]
     if ranked:
         top = sum(ranked[0][1].values())
-        out += ["| # | Skill | Uso | Veces | Quién la activó |", "|--:|:--|:--|--:|:--|"]
+        out += ["| # | Skill | Cargas | Veces | Quién la cargó |", "|--:|:--|:--|--:|:--|"]
         for place, (skill, who) in enumerate(ranked, 1):
             filled = max(1, round(sum(who.values()) / top * BAR))
             bar = "█" * filled + "░" * (BAR - filled)
             people = " · ".join(f"{name} {times}" for name, times in who.most_common())
             out.append(f"| {place} | `{skill.replace('|', '')}` | {bar} | **{sum(who.values())}** | {people} |")
     else:
-        out.append("No se ha usado ninguna skill en esta sesión.")
+        out.append("No se ha cargado ninguna skill en esta sesión.")
+    out += ["", "_Cuenta cuántas veces se cargó cada skill, no cuántas veces se aplicó._"]
     if failed:
         out += ["", f"_Intentos rechazados o fallidos, sin contar: {failed}._"]
     if is_cursor:
